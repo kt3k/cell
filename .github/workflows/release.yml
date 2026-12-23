@@ -1,0 +1,32 @@
+name: release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write # to push the tag
+  id-token: write # to publish to JSR
+concurrency: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: denoland/setup-deno@v2
+      - id: version
+        run: |
+          version=$(jq -r .version deno.json)
+          if git ls-remote --exit-code --tags origin "refs/tags/$version"; then
+            echo "::error::$version is already tagged"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+      - run: deno fmt --check
+      - run: deno lint
+      - run: deno task test
+      - run: deno publish
+      # Tags pushed with GITHUB_TOKEN don't trigger ci.yml, so this doesn't publish twice
+      - run: |
+          git tag "$VERSION"
+          git push origin "refs/tags/$VERSION"
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
