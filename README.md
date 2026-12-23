@@ -132,15 +132,15 @@ cell in the browser.
 
 ```html
 <script type="module">
-  import { register } from "https://kt3k.github.io/cell/dist.min.js"
+import { register } from "https://kt3k.github.io/cell/dist.min.js"
 
-  function Mirroring({ on, query }) {
-    on("input", () => {
-      query(".dest").textContent = query(".src").value
-    })
-  }
+function Mirroring({ on, query }) {
+  on("input", () => {
+    query(".dest").textContent = query(".src").value
+  })
+}
 
-  register(Mirroring, "js-mirroring")
+register(Mirroring, "js-mirroring")
 </script>
 <div class="js-mirroring">
   <input class="src" placeholder="Type something" />
