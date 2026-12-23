@@ -1,4 +1,4 @@
-version: 0.7.9
+version: 0.7.10
 commit: "chore: bump to v%.%.%"
 files:
   README.md: Cell v%.%.%

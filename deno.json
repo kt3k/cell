@@ -1,6 +1,6 @@
 {
   "name": "@kt3k/cell",
-  "version": "0.7.9",
+  "version": "0.7.10",
   "exports": {
     ".": "./mod.ts"
   },
