@@ -60,6 +60,16 @@ export type EventType =
   | "touchenter"
   | "touchleave"
   | "touchcancel"
+  | "pointerover"
+  | "pointerenter"
+  | "pointerdown"
+  | "pointermove"
+  | "pointerup"
+  | "pointercancel"
+  | "pointerout"
+  | "pointerleave"
+  | "gotpointercapture"
+  | "lostpointercapture"
 
 /** The type mapping of {@linkcode EventType} to Event object */
 export type EventMap = {
@@ -100,6 +110,16 @@ export type EventMap = {
   touchenter: TouchEvent
   touchleave: TouchEvent
   touchcancel: TouchEvent
+  pointerover: PointerEvent
+  pointerenter: PointerEvent
+  pointerdown: PointerEvent
+  pointermove: PointerEvent
+  pointerup: PointerEvent
+  pointercancel: PointerEvent
+  pointerout: PointerEvent
+  pointerleave: PointerEvent
+  gotpointercapture: PointerEvent
+  lostpointercapture: PointerEvent
 }
 
 /** The type of the event handler */
