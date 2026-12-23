@@ -366,3 +366,47 @@ Deno.test("Resolved string from Component is rendered as innerHTML", async () =>
   await delay(100)
   assertEquals(queryByClass(name).innerHTML, "<p>hello</p>")
 })
+
+Deno.test("on() accepts handlers typed with PointerEvent for pointer events", () => {
+  const name = randomName()
+  let count = 0
+
+  function Component({ on }: Context) {
+    const handler = (e: PointerEvent) => {
+      assertEquals(e.type.includes("pointer"), true)
+      count++
+    }
+    on("pointerover", handler)
+    on("pointerenter", handler)
+    on("pointerdown", handler)
+    on("pointermove", handler)
+    on("pointerup", handler)
+    on("pointercancel", handler)
+    on("pointerout", handler)
+    on("pointerleave", handler)
+    on("gotpointercapture", handler)
+    on("lostpointercapture", handler)
+  }
+
+  document.body.innerHTML = `<div class="${name}"></div>`
+  register(Component, name)
+
+  const el = queryByClass(name)
+  for (
+    const type of [
+      "pointerover",
+      "pointerenter",
+      "pointerdown",
+      "pointermove",
+      "pointerup",
+      "pointercancel",
+      "pointerout",
+      "pointerleave",
+      "gotpointercapture",
+      "lostpointercapture",
+    ]
+  ) {
+    el.dispatchEvent(new Event(type))
+  }
+  assertEquals(count, 10)
+})
